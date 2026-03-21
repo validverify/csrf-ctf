@@ -1,0 +1,41 @@
+version: '3'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: csrf_web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      - FLAG=${FLAG:-practice{csrf_ctf}}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-hr_manager}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-hr123}
+    networks:
+      - csrf_network
+
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile.bot
+    container_name: csrf_bot
+    depends_on:
+      - web
+    environment:
+      - FLAG=${FLAG:-practice{csrf_ctf}}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-hr_manager}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-hr123}
+      - WEB_PANEL_URL=http://web:80
+      - ATTACKER_IP=${ATTACKER_IP:-192.168.99.1}
+      - WEB_INTERFACE_BOT_PORT=${WEB_INTERFACE_BOT_PORT:-5000}
+    ports:
+      - "${WEB_INTERFACE_BOT_PORT:-5000}:5000"
+    networks:
+      - csrf_network
+    extra_hosts:
+      - "host.docker.internal:${ATTACKER_IP:-192.168.99.1}"
+
+networks:
+  csrf_network:
+    driver: bridge

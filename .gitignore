@@ -1,0 +1,18 @@
+# Docker
+*.log
+Dockerfile.*
+!Dockerfile.web
+!Dockerfile.bot
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.python-version
+venv/
+env/
+ENV/
+
+WEB/users.json
+*.data
