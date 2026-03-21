@@ -51,7 +51,6 @@ def run_flask():
 	app.run(host='0.0.0.0', port=WEB_INTERFACE_BOT_PORT, debug=False, use_reloader=False)
 
 
-# Selenium
 firefox_options = Options()
 firefox_options.add_argument('--headless')
 firefox_options.add_argument('--no-sandbox')
@@ -125,7 +124,7 @@ if __name__ == '__main__':
 	threading.Thread(target=run_flask, daemon=True).start()
 	print(f'Интерфейс бота запущен на порту: {WEB_INTERFACE_BOT_PORT}')
 
-	print('Выполняется вход в учётную запись администратора...')
+	print('Выполняется вход в учётную запись администратора')
 	driver.get(f'{WEB_PANEL_URL}/login.php')
 
 	try:
@@ -135,7 +134,7 @@ if __name__ == '__main__':
 			(By.XPATH, "//button[contains(@class,'btn') and text()='Войти']")
 		)).click()
 		handle_alert()
-		print('Ожидание ссылок...')
+		print('Ожидание ссылок')
 
 		while True:
 			try:
